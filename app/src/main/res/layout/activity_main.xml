@@ -5,15 +5,15 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".MainActivity"
-    android:orientation="horizontal">
+    android:orientation="horizontal"
+    tools:context=".MainActivity">
 
     <com.google.android.material.navigationrail.NavigationRailView
         android:id="@+id/navigation_rail"
         android:layout_width="wrap_content"
         android:layout_height="match_parent"
         app:labelVisibilityMode="labeled"
-        app:menu="@menu/nav_rail_menu"/>
+        app:menu="@menu/nav_rail_menu" />
 
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/swipe_refresh"
@@ -27,9 +27,48 @@
             android:orientation="vertical"
             android:padding="12dp">
 
+            <TextView
+                android:id="@+id/tv_best_provider"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/hightextview"
+                android:gravity="center_vertical"
+                android:text="Best provider: -" />
+
+            <TextView
+                android:id="@+id/tv_longitude"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/hightextview"
+                android:gravity="center_vertical"
+                android:text="Długość (Lon): -" />
+
+            <TextView
+                android:id="@+id/tv_latitude"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/hightextview"
+                android:gravity="center_vertical"
+                android:text="Szerokość (Lat): -" />
+
+            <TextView
+                android:id="@+id/tv_weather"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:layout_marginBottom="6dp"
+                android:text="Pogoda: brak danych" />
+
+            <org.osmdroid.views.MapView
+                android:id="@+id/map_view"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
                 android:orientation="horizontal">
 
                 <TextView
@@ -38,7 +77,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="GPS: sprawdzanie..."
-                    android:textStyle="bold"/>
+                    android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/tv_net_status"
@@ -46,34 +85,22 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="Internet: sprawdzanie..."
-                    android:textStyle="bold"/>
+                    android:textStyle="bold" />
             </LinearLayout>
 
-            <TextView
-                android:id="@+id/tv_longitude"
+            <ScrollView
+                android:id="@+id/scroll_archival"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Długość (Lon): -"/>
+                android:layout_height="96dp"
+                android:layout_marginTop="6dp">
 
-            <TextView
-                android:id="@+id/tv_latitude"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Szerokość (Lat): -"/>
-
-            <TextView
-                android:id="@+id/tv_weather"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:layout_marginBottom="8dp"
-                android:text="Pogoda: brak danych"/>
-
-            <org.osmdroid.views.MapView
-                android:id="@+id/map_view"
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="1"/>
+                <TextView
+                    android:id="@+id/tv_archival_data"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text=""
+                    android:textSize="12sp" />
+            </ScrollView>
         </LinearLayout>
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
