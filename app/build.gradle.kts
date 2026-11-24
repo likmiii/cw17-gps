@@ -11,7 +11,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.gps"
+        applicationId = "pl.likmiii.gpsmaps"
         minSdk = 28
         targetSdk = 36
         versionCode = 1
