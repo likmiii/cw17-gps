@@ -357,7 +357,6 @@ public class MainActivity extends AppCompatActivity implements LocationListener 
             }
         });
 
-        // Zapobiega przechwytywaniu gestu przesuwania mapy przez SwipeRefreshLayout
         map.setOnTouchListener((v, event) -> {
             int action = event.getAction();
             if (action == MotionEvent.ACTION_DOWN) {
